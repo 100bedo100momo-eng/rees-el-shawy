@@ -1,0 +1,11 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - lib/l10n/app_localizations*.dart
+
+linter:
+  rules:
+    prefer_const_constructors: false
+    deprecated_member_use: false

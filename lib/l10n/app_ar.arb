@@ -1,0 +1,175 @@
+{
+  "@@locale": "ar",
+  "appName": "ريّس الشوي",
+  "homeGreeting": "يا هلا يا ريّس!",
+  "homeQuestion": "النهارده هنشوي إيه؟",
+  "homeSub": "ولّع الفحم وسيب الحسابات علينا.",
+  "startCooking": "ابدأ الشوي",
+  "tileGrill": "شوّايتي",
+  "tileGrillSub": "مستديرة ٥٧ سم",
+  "tileHistory": "السجل",
+  "tileHistorySub": "كل شوية وتقييمها",
+  "tileCalc": "الحاسبة",
+  "tileCalcSub": "كام كيلو تجيب؟",
+  "tileTips": "النصايح",
+  "tileTipsSub": "تتبيلة وعلامات استواء",
+  "lastSession": "آخر شوية",
+  "lastSessionBody": "فرخة + كفتة + ستيك · ٤ نجوم · امبارح",
+  "heatLevel": "حرارة {level}",
+  "@heatLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "heatWeak": "ضعيفة",
+  "heatMedium": "وسط",
+  "heatStrong": "عالية",
+  "coalKg": "{kg} كجم فحم",
+  "@coalKg": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyBanner": "الشوي بره البيت بس. أول أكسيد الكربون خطر.",
+  "settings": "الإعدادات",
+  "back": "رجوع",
+  "liveTitle": "الشوي شغّال",
+  "serveAtLabel": "التقديم {time}",
+  "@serveAtLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "allDoneIn": "الكل يخلص بعد {minutes} د",
+  "@allDoneIn": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "coalLighting": "بيولّع",
+  "coalHalfAsh": "نص رمادي",
+  "coalFullAsh": "رمادي كامل",
+  "coalLeft": "الفحم باقي {minutes} د",
+  "@coalLeft": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "zoneDirect": "فوق الجمر",
+  "zoneIndirect": "جنب الجمر",
+  "nextFlip": "بعد كده: قلّب على {label}",
+  "@nextFlip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "nextMove": "بعد كده: انقلها {zone} ({label})",
+  "@nextMove": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "nextPull": "بعد كده: اسحبها من على الشبك",
+  "nextPullRest": "بعد كده: اسحبها وسيبها ترتاح {minutes} د",
+  "@nextPullRest": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "btnFlipped": "قلبت",
+  "btnMoved": "نقلت",
+  "btnPulled": "سحبت",
+  "btnPause": "إيقاف",
+  "btnResume": "كمّل",
+  "btnPlusMinute": "دقيقة",
+  "btnStartNow": "ابدأ دلوقتي",
+  "flipNow": "قلّب!",
+  "moveNow": "انقل!",
+  "pullNow": "اسحب!",
+  "timerLeft": "باقي",
+  "overdue": "متأخر",
+  "resting": "راحة",
+  "restingHint": "سيبها ترتاح ومتقطّعهاش.",
+  "ready": "جاهز!",
+  "waitingStarts": "هتبدأ بعد {minutes} د",
+  "@waitingStarts": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "flareWarn": "قطعة دهنية فوق الجمر: لو اللهب علي، انقلها لجنب أو رشّ شوية ميّه.",
+  "emergency": "طوارئ",
+  "emergencyTitle": "حصلت حاجة؟",
+  "emergencyCoalWeak": "الفحم هدّى",
+  "emergencyWindUp": "الهوا زاد",
+  "emergencyCold": "الجو بقى بارد",
+  "emergencyBurnt": "قطعة اتحرقت من برّه",
+  "emergencyWhichItem": "أنهي قطعة؟",
+  "adjustedPlus": "اتعدّل الوقت: +{minutes} د",
+  "@adjustedPlus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "adjustedMinus": "اتعدّل الوقت: -{minutes} د",
+  "@adjustedMinus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "windUncertain": "الهوا عامل مجهول، الوقت تقريبي. اتابع بعينك.",
+  "refillTitle": "زوّد ٣٠٠ جرام فحم",
+  "refillBody": "حطّه جنب الشبك مش فوق الأكل.",
+  "refillDone": "زوّدت",
+  "settling": "الحرارة هتنزل شوية. استنى لحد ما الفحم الجديد يولّع.",
+  "timerSemantics": "المتبقي {time}",
+  "@timerSemantics": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pieces": "{count} قطع",
+  "@pieces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sideIndicator": "الناحية اللي على النار: {label}",
+  "@sideIndicator": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "progressSemantics": "تقدّم الشوي"
+}
