@@ -4,6 +4,9 @@ on:
     branches: ["arena/**"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -17,8 +20,10 @@ jobs:
       - name: Engine tests
         working-directory: packages/grill_engine
         run: |
+          mkdir -p $GITHUB_WORKSPACE/ci-logs
           dart pub get
-          dart test || echo "::warning::engine tests failed"
+          dart test 2>&1 | tee $GITHUB_WORKSPACE/ci-logs/engine_test.log || echo "::warning::engine tests failed"
+      - run: mkdir -p ci-logs
       - name: Generate android/ shell
         run: flutter create --platforms=android --org eg.rees --project-name rees_el_shawy .
       - name: Android permissions
@@ -29,10 +34,19 @@ jobs:
       - run: flutter pub get
       - run: flutter gen-l10n
       - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee ci-logs/analyze.log || true
       - name: App tests
-        run: flutter test || echo "::warning::app tests failed"
-      - run: flutter build apk --release
+        run: flutter test 2>&1 | tee ci-logs/app_test.log || echo "::warning::app tests failed"
+      - name: Build APK
+        run: set -o pipefail; flutter build apk --release 2>&1 | tee ci-logs/build.log
+      - name: Push logs
+        if: always()
+        run: |
+          git config user.name ci; git config user.email ci@example.com
+          git add -f ci-logs
+          git commit -qm "ci logs [skip ci]" || exit 0
+          git pull -q --rebase origin ${GITHUB_REF_NAME} || true
+          git push -q origin HEAD:${GITHUB_REF_NAME}
       - uses: actions/upload-artifact@v4
         with:
           name: rees-el-shawy-apk
