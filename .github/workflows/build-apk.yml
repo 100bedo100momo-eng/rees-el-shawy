@@ -26,6 +26,19 @@ jobs:
       - run: mkdir -p ci-logs
       - name: Generate android/ shell
         run: flutter create --platforms=android --org eg.rees --project-name rees_el_shawy .
+      - name: Drop template test + raise plugins compileSdk
+        run: |
+          rm -f test/widget_test.dart
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/sdk.gradle <<'G'
+          allprojects {
+            afterEvaluate { p ->
+              if (p.hasProperty('android') && p != p.rootProject) {
+                try { p.android.compileSdkVersion 36 } catch (Throwable t) { println "skip ${p.name}: ${t.message}" }
+              }
+            }
+          }
+          G
       - name: Android permissions
         run: |
           M=android/app/src/main/AndroidManifest.xml
