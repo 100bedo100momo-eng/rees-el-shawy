@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "heat": {
+  "reference_density_g_cm2": 0.55,
+  "density_ratio_clamp": [
+   0.3,
+   2.2
+  ],
+  "coal_type": {
+   "briquette": 1.0,
+   "lump": 1.15,
+   "coconut": 0.95
+  },
+  "coal_state": {
+   "lighting": 0.6,
+   "half_ash": 0.85,
+   "full_ash": 1.0
+  },
+  "late_fade": {
+   "start_min": 45,
+   "per_min": 0.012,
+   "floor": 0.4
+  },
+  "grid_height_cm_points": [
+   [
+    8,
+    1.25
+   ],
+   [
+    12,
+    1.0
+   ],
+   [
+    18,
+    0.8
+   ]
+  ],
+  "grid_height_presets_cm": {
+   "low": 8,
+   "mid": 12,
+   "high": 18
+  },
+  "lid": {
+   "closed": 1.2,
+   "open": 1.0
+  },
+  "wind": {
+   "still": 0.95,
+   "medium": 1.0,
+   "strong": 1.1
+  },
+  "wind_uncertain_from": "strong",
+  "temperature": {
+   "ref_c": 20,
+   "step_c": 10,
+   "time_per_step": 0.05
+  },
+  "time_factor_clamp": [
+   0.5,
+   2.2
+  ],
+  "distribution_zone_time": {
+   "even": {
+    "direct": 1.0,
+    "indirect": 0.85
+   },
+   "two_zone": {
+    "direct": 1.0,
+    "indirect": 1.0
+   }
+  }
+ },
+ "cooking": {
+  "thickness_exponent_thick": 2.0,
+  "weight_exponent": 0.67,
+  "scale_floor": 0.4,
+  "doneness_time": {
+   "medium_rare": 1.0,
+   "medium": 1.25,
+   "well": 1.6
+  },
+  "frozen_thawed": 1.1,
+  "bone_in": 1.15,
+  "marinated": 1.0,
+  "default_start_temp_c": 5.0
+ },
+ "charcoal": {
+  "burn_min_per_kg": {
+   "lump": 60,
+   "briquette": 75,
+   "coconut": 50
+  },
+  "lid_open_burn": 0.9,
+  "wind_burn": {
+   "still": 1.0,
+   "medium": 0.95,
+   "strong": 0.85
+  },
+  "warn_before_min": 10,
+  "refill_grams": 300,
+  "settle_min": 9,
+  "settle_heat_drop": 0.85
+ },
+ "emergency": {
+  "coal_weak_heat": 0.8,
+  "wind_up_heat": 0.92,
+  "cold_drop_c": 10,
+  "burnt_outside_direct_cut": 0.5
+ },
+ "grid": {
+  "max_fill_ratio": 0.7,
+  "direct_zone_share": 0.5
+ },
+ "safety": {
+  "max_out_hours": 2,
+  "max_out_hours_hot": 1,
+  "hot_temp_c": 32
+ },
+ "portions": {
+  "meat_g_min": 200,
+  "meat_g_max": 300,
+  "meat_g_default": 250,
+  "charcoal_g_per_kg_food": 500,
+  "charcoal_base_g": 500
+ },
+ "sizes": {
+  "round": {
+   "small": [
+    35
+   ],
+   "medium": [
+    47
+   ],
+   "large": [
+    57
+   ]
+  },
+  "rect": {
+   "small": [
+    40,
+    30
+   ],
+   "medium": [
+    60,
+    40
+   ],
+   "large": [
+    80,
+    45
+   ]
+  },
+  "barrel": {
+   "small": [
+    60,
+    35
+   ],
+   "medium": [
+    80,
+    45
+   ],
+   "large": [
+    100,
+    50
+   ]
+  },
+  "table": {
+   "small": [
+    25,
+    25
+   ],
+   "medium": [
+    30,
+    30
+   ],
+   "large": [
+    35,
+    35
+   ]
+  }
+ }
+}

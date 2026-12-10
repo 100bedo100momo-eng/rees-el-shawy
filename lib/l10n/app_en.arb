@@ -1,0 +1,175 @@
+{
+  "@@locale": "en",
+  "appName": "Rees El-Shawy",
+  "homeGreeting": "Welcome, chief!",
+  "homeQuestion": "What are we grilling today?",
+  "homeSub": "Light the coals. We'll do the math.",
+  "startCooking": "Start grilling",
+  "tileGrill": "My grill",
+  "tileGrillSub": "Round, 57 cm",
+  "tileHistory": "History",
+  "tileHistorySub": "Every cook, rated",
+  "tileCalc": "Calculator",
+  "tileCalcSub": "How much to buy?",
+  "tileTips": "Tips",
+  "tileTipsSub": "Marinades & doneness cues",
+  "lastSession": "Last cook",
+  "lastSessionBody": "Chicken + kofta + steak · 4 stars · yesterday",
+  "heatLevel": "{level} heat",
+  "@heatLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "heatWeak": "Low",
+  "heatMedium": "Medium",
+  "heatStrong": "High",
+  "coalKg": "{kg} kg charcoal",
+  "@coalKg": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyBanner": "Grill outdoors only. Carbon monoxide is deadly.",
+  "settings": "Settings",
+  "back": "Back",
+  "liveTitle": "Grilling now",
+  "serveAtLabel": "Serve {time}",
+  "@serveAtLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "allDoneIn": "All done in {minutes} min",
+  "@allDoneIn": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "coalLighting": "Lighting",
+  "coalHalfAsh": "Half ash",
+  "coalFullAsh": "Full ash",
+  "coalLeft": "Coals: {minutes} min left",
+  "@coalLeft": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "zoneDirect": "Over coals",
+  "zoneIndirect": "Beside coals",
+  "nextFlip": "Next: flip to {label}",
+  "@nextFlip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "nextMove": "Next: move {zone} ({label})",
+  "@nextMove": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "nextPull": "Next: take it off the grill",
+  "nextPullRest": "Next: pull it and rest {minutes} min",
+  "@nextPullRest": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "btnFlipped": "Flipped",
+  "btnMoved": "Moved",
+  "btnPulled": "Pulled",
+  "btnPause": "Pause",
+  "btnResume": "Resume",
+  "btnPlusMinute": "1 min",
+  "btnStartNow": "Start now",
+  "flipNow": "Flip!",
+  "moveNow": "Move!",
+  "pullNow": "Pull!",
+  "timerLeft": "left",
+  "overdue": "late",
+  "resting": "Resting",
+  "restingHint": "Let it rest. Don't cut it yet.",
+  "ready": "Ready!",
+  "waitingStarts": "Starts in {minutes} min",
+  "@waitingStarts": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "flareWarn": "Fatty piece over coals: if flames flare, move it aside or mist it with water.",
+  "emergency": "Quick fix",
+  "emergencyTitle": "Something happened?",
+  "emergencyCoalWeak": "Coals died down",
+  "emergencyWindUp": "Wind picked up",
+  "emergencyCold": "It got colder",
+  "emergencyBurnt": "A piece burnt outside",
+  "emergencyWhichItem": "Which piece?",
+  "adjustedPlus": "Time adjusted: +{minutes} min",
+  "@adjustedPlus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "adjustedMinus": "Time adjusted: -{minutes} min",
+  "@adjustedMinus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "windUncertain": "Wind is unpredictable, so times are rough. Keep an eye on it.",
+  "refillTitle": "Add 300 g of charcoal",
+  "refillBody": "Place it beside the grate, not over the food.",
+  "refillDone": "Added",
+  "settling": "Heat will dip a little until the new coals catch.",
+  "timerSemantics": "{time} remaining",
+  "@timerSemantics": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pieces": "{count} pcs",
+  "@pieces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sideIndicator": "Side on the fire: {label}",
+  "@sideIndicator": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "progressSemantics": "Cooking progress"
+}
