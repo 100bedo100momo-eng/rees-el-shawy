@@ -2,16 +2,16 @@
 ::group::✅ Passing tests
 ✅ test/charcoal_test.dart: معدل الاحتراق طبيعي ٦٠ د/كجم، بريكيت ٧٥، جوز هند ٥٠ (غطا مقفول وهوا متوسط=1)
 ✅ test/charcoal_test.dart: معدل الاحتراق الغطا المفتوح والهوا بيقللوا المدة
-✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) إجمالي كل صنف داخل النطاق المكتوب في المواصفات
 ✅ test/charcoal_test.dart: تتبّع الفحم مدة الاحتراق = كيلو × المعدل
 ✅ test/charcoal_test.dart: تتبّع الفحم تنبيه قبل النفاد بـ ١٠ دقايق
-✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) الفرخة الكاملة: ظهر → صدر → أيمن → أيسر → تحمير
 ✅ test/charcoal_test.dart: تتبّع الفحم إضافة ٣٠٠ جم: تمدّ المدة وتبدأ فترة انتظار ٩ د بحرارة أقل
-✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) درجات الحرارة المستهدفة
 ✅ test/charcoal_test.dart: تتبّع الفحم الهوا زاد: المتبقي يقل بنسبة المعدل
+✅ test/charcoal_test.dart: تتبّع الفحم الجزء المتبقي للشريط
+✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) إجمالي كل صنف داخل النطاق المكتوب في المواصفات
+✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) الفرخة الكاملة: ظهر → صدر → أيمن → أيسر → تحمير
+✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) درجات الحرارة المستهدفة
 ✅ test/stage_planner_test.dart: معامل السُمك والوزن سُمك مرجعي = 1
 ✅ test/stage_planner_test.dart: معامل السُمك والوزن خطي للرفيع
-✅ test/charcoal_test.dart: تتبّع الفحم الجزء المتبقي للشريط
 ✅ test/stage_planner_test.dart: معامل السُمك والوزن تربيع للسميك (بعد الحد) ومتصل عند الحد
 ✅ test/stage_planner_test.dart: معامل السُمك والوزن الوزن: ^0.67
 ✅ test/stage_planner_test.dart: معامل الحالة مجمد مفكوك +10٪
@@ -56,11 +56,16 @@
 ✅ test/live_test.dart: تعديل طارئ (معيار القبول 3: أقل من ثانية) الجو بقى بارد: ١٠° أقل = +٥٪ (من ٢٠° لـ ١٠°)
 ✅ test/live_test.dart: تعديل طارئ (معيار القبول 3: أقل من ثانية) الراحة ما بتتأثرش
 ✅ test/live_test.dart: تعديل طارئ (معيار القبول 3: أقل من ثانية) قطعة اتحرقت من برّه: تتحوّل لغير مباشر وتطوّل ×2
+✅ test/grate_test.dart: الشبك: كل الأصناف إجمالي زمنها ثابت ومفيش نواحي تالتة ورابعة
 ✅ test/live_test.dart: ميزان الحرارة السحب = الهدف - Carryover
 ✅ test/live_test.dart: ميزان الحرارة Carryover بيزيد مع السُمك (محدود بـ ١.٥×)
+✅ test/grate_test.dart: الكفتة على الشبك: مرحلتين متساويتين (قلبة واحدة بس)
 ✅ test/live_test.dart: ميزان الحرارة وصلت درجة السحب
 ✅ test/live_test.dart: ميزان الحرارة تعدّت الهدف
+✅ test/grate_test.dart: الدُرة: الوش الأول مباشر والتاني غير مباشر
+✅ test/grate_test.dart: الفرخة الكاملة: ظهر ٢٥ + صدر ٢٥ + تحمير ٥
 ✅ test/live_test.dart: ميزان الحرارة تقدير الوقت المتبقي من قراءتين
+✅ test/grate_test.dart: الستيك أصلًا وش وضهر: نفس الكائن
 ✅ test/live_test.dart: ميزان الحرارة تقدير بالتناسب لو قراءة واحدة
 ✅ test/live_test.dart: ميزان الحرارة تطبيق التقدير على الصنف الحي
 ✅ test/live_test.dart: أمان الأكل والحاسبة لحمة برّه التلاجة: ساعتين (ساعة في الصيف)
@@ -70,4 +75,4 @@
 ✅ test/live_test.dart: شبك الشوّاية قطعة دهنية فوق الجمر = خطر لهب
 ::endgroup::
 
-🎉 68 tests passed.
+🎉 73 tests passed.
