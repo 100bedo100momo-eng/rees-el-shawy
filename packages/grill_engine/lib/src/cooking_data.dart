@@ -138,6 +138,34 @@ class FoodItem {
     );
   }
 
+  /// نفس الصنف بمراحل مختلفة (لتحويل الأسياخ لشبك مثلاً).
+  FoodItem withStages(List<StageSpec> newStages) => FoodItem(
+        id: id,
+        nameAr: nameAr,
+        nameEn: nameEn,
+        category: category,
+        art: art,
+        stages: newStages,
+        refWeightG: refWeightG,
+        refThicknessCm: refThicknessCm,
+        scaleBasis: scaleBasis,
+        thickThresholdCm: thickThresholdCm,
+        baseBone: baseBone,
+        supportsBone: supportsBone,
+        supportsFrozen: supportsFrozen,
+        supportsDoneness: supportsDoneness,
+        fatty: fatty,
+        large: large,
+        footprintCm2: footprintCm2,
+        restMin: restMin,
+        targetC: targetC,
+        carryoverC: carryoverC,
+        doneCueAr: doneCueAr,
+        startHint: startHint,
+        lidHint: lidHint,
+        notesAr: notesAr,
+      );
+
   /// الهدف الداخلي حسب الاستواء (لو الصنف بيدعم الاستواء) وإلا الافتراضي.
   double? targetFor(Doneness d) {
     if (supportsDoneness && targetC.containsKey(d.key)) return targetC[d.key];

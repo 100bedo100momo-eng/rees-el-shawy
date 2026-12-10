@@ -11,6 +11,7 @@ import '../../ui/design_system/painters/grain_painter.dart';
 import '../../ui/design_system/typography.dart';
 import '../../ui/design_system/widgets/rit_button.dart';
 import '../../ui/design_system/widgets/rit_panel.dart';
+import '../../ui/design_system/widgets/rit_screen.dart';
 import 'live_cook_controller.dart';
 import 'widgets/emergency_sheet.dart';
 import 'widgets/live_header.dart';
@@ -72,6 +73,29 @@ class _LiveCookScreenState extends ConsumerState<LiveCookScreen> {
     }
   }
 
+  Future<void> _cancelAll() async {
+    final ok = await ritConfirm(context,
+        title: 'نلغي الشوي؟',
+        body: 'كل المؤقتات هتقف والشوية هتتسجّل في السجل على إنها ملغية.',
+        yes: 'أيوه، إلغاء الشوي');
+    if (!ok || !mounted) return;
+    ref.read(liveCookProvider.notifier).cancelAll();
+    Navigator.of(context).maybePop();
+  }
+
+  Future<void> _removeItem(LiveItem it) async {
+    final ok = await ritConfirm(context,
+        title: 'نشيل ${it.entry.item.nameAr}؟',
+        body: 'هيتشال من الشوي ومؤقته هيقف. باقي الأصناف تكمّل عادي.',
+        yes: 'أيوه، شيله');
+    if (!ok || !mounted) return;
+    ref.read(liveCookProvider.notifier).removeItem(it.id);
+    // لو ده كان آخر صنف الشوي اتلغى كله
+    if (ref.read(liveCookProvider).session.items.isEmpty) {
+      Navigator.of(context).maybePop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final st = ref.watch(liveCookProvider);
@@ -120,19 +144,42 @@ class _LiveCookScreenState extends ConsumerState<LiveCookScreen> {
                       onPlusMinute: () => ctl.addMinute(it.id),
                       onPause: () => ctl.togglePause(it.id),
                       onStartNow: () => ctl.startNow(it.id),
+                      onRemove: () => _removeItem(it),
                     );
                   },
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: RitButton(
-                  label: l.emergency,
-                  icon: RitIcons.bolt,
-                  kind: RitButtonKind.secondary,
-                  height: 60,
-                  onPressed: _emergency,
-                ),
+                child: st.session.allDone
+                    ? RitButton(
+                        label: 'تمام، خلّصنا',
+                        icon: RitIcons.check,
+                        height: 64,
+                        onPressed: () => Navigator.of(context).maybePop())
+                    : Row(children: [
+                        Expanded(
+                          flex: 3,
+                          child: RitButton(
+                            label: l.emergency,
+                            icon: RitIcons.bolt,
+                            kind: RitButtonKind.secondary,
+                            height: 60,
+                            onPressed: _emergency,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          flex: 2,
+                          child: RitButton(
+                            label: 'إلغاء',
+                            icon: RitIcons.close,
+                            kind: RitButtonKind.danger,
+                            height: 60,
+                            onPressed: _cancelAll,
+                          ),
+                        ),
+                      ]),
               ),
             ],
           ),

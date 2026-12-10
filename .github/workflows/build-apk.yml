@@ -51,7 +51,13 @@ jobs:
       - name: App tests
         run: flutter test 2>&1 | tee ci-logs/app_test.log || echo "::warning::app tests failed"
       - name: Build APK
-        run: set -o pipefail; flutter build apk --release 2>&1 | tee ci-logs/build.log
+        run: set -o pipefail; flutter build apk --release --build-number=${{ github.run_number }} 2>&1 | tee ci-logs/build.log
+      - name: Sign with the fixed key (so new builds update the old one)
+        run: |
+          AS=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
+          $AS sign --key signing/key.pk8 --cert signing/cert.pem \
+            --out rees-el-shawy.apk build/app/outputs/flutter-apk/app-release.apk
+          $AS verify --print-certs rees-el-shawy.apk | head -3 | tee -a ci-logs/build.log
       - name: Push logs
         if: always()
         run: |
@@ -63,12 +69,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: rees-el-shawy-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: rees-el-shawy.apk
       - name: Publish APK as a GitHub release
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk rees-el-shawy.apk
-          gh release create "apk-${{ github.run_number }}" rees-el-shawy.apk --prerelease --target "${GITHUB_SHA}" \
-            --title "ريّس الشوي — APK #${{ github.run_number }}" --notes "نسخة تجريبية (release مفتوحة التوقيع بمفتاح debug). ثبّتها يدويًا على أندرويد."
+          gh release create "apk-${{ github.run_number }}" rees-el-shawy.apk --latest --target "${GITHUB_SHA}" \
+            --title "ريّس الشوي — APK #${{ github.run_number }}" --notes "نسخة تجريبية. موقّعة بنفس المفتاح كل مرة، فتتثبّت فوق القديمة وتحدّثها."

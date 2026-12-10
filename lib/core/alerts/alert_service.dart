@@ -2,6 +2,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vibration/vibration.dart';
 
+import '../../features/settings/app_prefs.dart';
+
 enum AlertKind { flip, move, ready, lowCoal }
 
 /// تنبيه لكل نوع: صوت قصير مميز + نمط اهتزاز مختلف.
@@ -54,6 +56,9 @@ class AlertService {
 
 final alertServiceProvider = Provider<AlertService>((ref) {
   final s = AlertService();
+  final pr = ref.read(initialPrefsProvider);
+  s.soundEnabled = pr.sound;
+  s.vibrationEnabled = pr.vibration;
   ref.onDispose(s.dispose);
   return s;
 });

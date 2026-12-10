@@ -30,6 +30,7 @@ class LiveItemCard extends StatefulWidget {
   final VoidCallback onPlusMinute;
   final VoidCallback onPause;
   final VoidCallback onStartNow;
+  final VoidCallback? onRemove;
 
   const LiveItemCard({
     super.key,
@@ -38,6 +39,7 @@ class LiveItemCard extends StatefulWidget {
     required this.onPlusMinute,
     required this.onPause,
     required this.onStartNow,
+    this.onRemove,
     this.startsIn,
   });
 
@@ -298,6 +300,27 @@ class _LiveItemCardState extends State<LiveItemCard>
                     child: Text(l.flareWarn,
                         style: RitText.body(p.textDim, size: 12.5, height: 1.35))),
               ],
+            ),
+          ),
+        if (widget.onRemove != null && it.status != LiveStatus.done)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: Semantics(
+              button: true,
+              label: 'شيل الصنف ده',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: widget.onRemove,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    RitIcon(RitIcons.close, size: 18, color: p.danger, strokeWidth: 2.4),
+                    const SizedBox(width: 6),
+                    Text('شيل الصنف ده',
+                        style: RitText.body(p.danger, size: 14, weight: FontWeight.w700)),
+                  ]),
+                ),
+              ),
             ),
           ),
       ],

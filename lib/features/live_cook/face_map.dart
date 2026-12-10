@@ -32,6 +32,7 @@ int faceIndexFor(String side, int faces) {
   switch (side) {
     case 'face_b':
     case 'skin_up':
+    case 'breast': // فرخة على الشبك: ظهر (٠) ← صدر (١)
       return 1;
     default:
       return 0;

@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/alerts/alert_service.dart';
 import '../../core/engine/engine.dart';
+import '../history/history_store.dart';
+import '../planner/cook_order.dart';
+import '../setup/cook_setup.dart';
 
 /// لقطة من حالة الشوي الحي. الـ [session] mutable داخليًا، فبنزوّد
 /// [revision] مع كل تغيير عشان الواجهة تعيد البناء.
@@ -61,31 +64,44 @@ class LiveCookState {
 /// شوي حي تجريبي (فرخة + ستيك + كفتة) لحد ما شاشات الإعداد والخطة تتوصّل.
 class LiveCookController extends Notifier<LiveCookState> {
   Timer? _timer;
+  DateTime _startedAt = DateTime.now();
+  bool _saved = false;
   final Set<String> _alerted = {};
 
   @override
   LiveCookState build() {
     final engine = ref.read(engineProvider);
     final data = engine.data;
-    const grill = GrillProfile(
-        name: 'شوّايتي', shape: GrillShape.round, widthCm: 57, hasLid: true);
-    const coal = CoalSetup(
-        kg: 1.5,
-        type: CoalType.lump,
-        state: CoalState.fullAsh,
-        distribution: CoalDistribution.twoZone);
-    const cond = Conditions(wind: WindLevel.medium, tempC: 24);
+    final setup = ref.read(cookSetupProvider);
+    final order = ref.read(cookOrderProvider);
+    final grill = setup.grill(engine.coefficients);
+    final coal = setup.coal;
+    final cond = setup.conditions;
     final now = DateTime.now();
+    _startedAt = now;
 
-    final entries = [
-      PlanEntry(id: 'chicken', item: data.byId('whole_chicken')),
-      PlanEntry(
-          id: 'steak',
-          item: data.byId('steak'),
-          doneness: Doneness.mediumRare),
-      PlanEntry(id: 'kofta', item: data.byId('kofta'), count: 3),
-    ];
-    // التقديم بعد أطول صنف من دلوقتي: الفرخة تبدأ فورًا والباقي في معاده.
+    // على الشبك المسطّح: وش وضهر بس (الكفتة/الكباب/الدُرة... قلبة واحدة)
+    FoodItem adapt(FoodItem i) =>
+        setup.surface == GrillSurface.grate ? twoFaceVersion(i) : i;
+
+    final entries = order.isEmpty
+        ? [
+            PlanEntry(id: 'whole_chicken', item: adapt(data.byId('whole_chicken'))),
+            PlanEntry(
+                id: 'steak',
+                item: adapt(data.byId('steak')),
+                doneness: Doneness.mediumRare),
+            PlanEntry(id: 'kofta', item: adapt(data.byId('kofta')), count: 3),
+          ]
+        : [
+            for (final l in order)
+              PlanEntry(
+                  id: l.itemId,
+                  item: adapt(data.byId(l.itemId)),
+                  count: l.count,
+                  doneness: l.doneness),
+          ];
+    // التقديم بعد أطول صنف من دلوقتي: الأطول يبدأ فورًا والباقي في معاده.
     final heat =
         engine.heat.compute(grill: grill, coal: coal, conditions: cond);
     final longest = entries
@@ -136,7 +152,47 @@ class LiveCookController extends Notifier<LiveCookState> {
     if (s.charcoal.shouldWarn(now) && _alerted.add('coal:${s.charcoal.burnEndsAt}')) {
       _alerts.fire(AlertKind.lowCoal);
     }
+    if (s.session.items.isNotEmpty && s.session.allDone && !_saved) {
+      _record(finished: true);
+      _timer?.cancel();
+    }
     state = s.copyWith(now: now);
+  }
+
+  /// بيسجّل الشوية في السجل مرة واحدة وبيقفل "الشوي الشغّال".
+  void _record({required bool finished}) {
+    if (_saved) return;
+    _saved = true;
+    final items = state.session.items;
+    ref.read(historyProvider.notifier).add(HistoryEntry(
+          at: _startedAt,
+          names: [
+            for (final i in items)
+              i.entry.count > 1
+                  ? '${i.entry.item.nameAr} ×${i.entry.count}'
+                  : i.entry.item.nameAr
+          ],
+          arts: [for (final i in items) i.entry.item.art],
+          finished: finished,
+          minutes: DateTime.now().difference(_startedAt).inMinutes,
+        ));
+    ref.read(activeCookProvider.notifier).set(false);
+  }
+
+  /// إلغاء الشوي كله: يوقف المؤقتات ويسجّله "ملغي".
+  void cancelAll() {
+    _timer?.cancel();
+    _record(finished: false);
+  }
+
+  /// إلغاء صنف واحد من الشوي (لو الأكل خلص أو اتغيّرت الخطة).
+  void removeItem(String id) {
+    state.session.items.removeWhere((i) => i.id == id);
+    if (state.session.items.isEmpty) {
+      cancelAll();
+      return;
+    }
+    _bump();
   }
 
   void _detectAlerts(LiveItem i) {

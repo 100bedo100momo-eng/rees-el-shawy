@@ -14,7 +14,16 @@ import '../../ui/design_system/theme.dart';
 import '../../ui/design_system/typography.dart';
 import '../../ui/design_system/widgets/rit_button.dart';
 import '../../ui/design_system/widgets/rit_panel.dart';
+import '../calculator/calculator_screen.dart';
+import '../history/history_screen.dart';
+import '../history/history_store.dart';
+import '../library/tips_screen.dart';
 import '../live_cook/live_cook_screen.dart';
+import '../planner/cook_order.dart';
+import '../planner/food_picker_screen.dart';
+import '../settings/settings_screen.dart';
+import '../setup/cook_setup.dart';
+import '../setup/grill_setup_screen.dart';
 
 /// الشاشة الرئيسية: بوستر مطعم كباب قديم متحوّل لتطبيق.
 class HomeScreen extends ConsumerStatefulWidget {
@@ -37,11 +46,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     super.dispose();
   }
 
-  void _openLive() {
+  String _kgText(double v) => v
+      .toStringAsFixed(2)
+      .replaceFirst(RegExp(r'0+$'), '')
+      .replaceFirst(RegExp(r'\.$'), '');
+
+  void _push(Widget page) {
     Navigator.of(context).push(PageRouteBuilder<void>(
       transitionDuration: kRitTransition,
       reverseTransitionDuration: const Duration(milliseconds: 220),
-      pageBuilder: (_, __, ___) => const LiveCookScreen(),
+      pageBuilder: (_, __, ___) => page,
       transitionsBuilder: (_, a, sa, child) {
         final c = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
         return SlideTransition(
@@ -52,15 +66,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     ));
   }
 
+  /// فيه شوي شغّال؟ كمّله. غير كده ابدأ باختيار الأصناف.
+  void _start() {
+    if (ref.read(activeCookProvider)) {
+      _push(const LiveCookScreen());
+    } else {
+      ref.read(cookOrderProvider.notifier).clear();
+      _push(const FoodPickerScreen());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final p = context.rit;
     final engine = ref.watch(engineProvider);
-    const grill = GrillProfile(name: 'شوّايتي', shape: GrillShape.round, widthCm: 57);
-    const coal = CoalSetup(kg: 1.5, type: CoalType.lump, state: CoalState.fullAsh);
-    final heat = engine.heat.compute(
-        grill: grill, coal: coal, conditions: const Conditions(wind: WindLevel.medium, tempC: 24));
+    final setup = ref.watch(cookSetupProvider);
+    final active = ref.watch(activeCookProvider);
+    final history = ref.watch(historyProvider);
+    final grill = setup.grill(engine.coefficients);
+    final heat = engine.heat
+        .compute(grill: grill, coal: setup.coal, conditions: setup.conditions);
     final heatName = switch (heat.level) {
       HeatLevel.weak => l.heatWeak,
       HeatLevel.medium => l.heatMedium,
@@ -77,7 +103,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
             children: [
               _topBar(l, p),
-              _hero(l, p, heat.glow, heatName),
+              _hero(l, p, heat.glow, heatName, setup),
               const SizedBox(height: 6),
               Text(l.homeGreeting, style: RitText.display(RitColors.glow, size: 36)),
               Text(l.homeQuestion, style: RitText.display(p.text, size: 30)),
@@ -85,17 +111,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               Text(l.homeSub, style: RitText.body(p.textDim, size: 16)),
               const SizedBox(height: 18),
               RitButton(
-                  label: l.startCooking,
+                  label: active ? 'كمّل الشوي الشغّال' : l.startCooking,
                   icon: RitIcons.flame,
                   height: 68,
                   fontSize: 28,
-                  onPressed: _openLive),
+                  onPressed: _start),
               const SizedBox(height: 14),
               ArabesqueDivider(color: p.textDim),
               const SizedBox(height: 14),
               _tiles(l, p),
               const SizedBox(height: 16),
-              _lastSession(l, p),
+              if (history.isNotEmpty) _lastSession(l, p, history.first),
               const SizedBox(height: 18),
               _safety(l, p),
             ],
@@ -132,7 +158,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             label: l.settings,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () {},
+              onTap: () => _push(const SettingsScreen()),
               child: SizedBox(
                   width: 56,
                   height: 56,
@@ -144,7 +170,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     );
   }
 
-  Widget _hero(AppLocalizations l, RitPalette p, double glow, String heatName) {
+  Widget _hero(AppLocalizations l, RitPalette p, double glow, String heatName,
+      CookSetup setup) {
     return SizedBox(
       height: 316,
       child: Stack(
@@ -189,10 +216,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     animation: _breath,
                     builder: (_, __) => CustomPaint(
                       painter: GrillPainter(
-                        shape: GrillShapeKind.round,
+                        shape: kindOf(setup.shape),
                         heat: glow,
                         pulse: _breath.value,
-                        twoZone: true,
+                        twoZone: setup.distribution == CoalDistribution.twoZone,
                         coalCount: 40,
                       ),
                     ),
@@ -209,20 +236,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           PositionedDirectional(
               start: 6,
               bottom: 8,
-              child: RitStamp(text: l.coalKg('1.5'), color: RitColors.glow, angle: -3)),
+              child: RitStamp(text: l.coalKg(_kgText(setup.coalKg)), color: RitColors.glow, angle: -3)),
         ],
       ),
     );
   }
 
   Widget _tile(RitPalette p,
-      {required String icon,
+      {required VoidCallback onTap,
+      required String icon,
       required String title,
       required String sub,
       required Color color,
       required double tilt,
       bool cutStart = true}) {
-    return RitPanel(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Semantics(
+        button: true,
+        label: title,
+        child: RitPanel(
       color: color,
       tilt: tilt,
       cutStart: cutStart,
@@ -244,6 +278,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           ],
         ),
       ),
+    ),
+      ),
     );
   }
 
@@ -256,6 +292,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             Expanded(
                 flex: 3,
                 child: _tile(p,
+                    onTap: () => _push(const GrillSetupScreen()),
                     icon: RitIcons.grill,
                     title: l.tileGrill,
                     sub: l.tileGrillSub,
@@ -267,6 +304,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 child: Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: _tile(p,
+                      onTap: () => _push(const HistoryScreen()),
                       icon: RitIcons.history,
                       title: l.tileHistory,
                       sub: l.tileHistorySub,
@@ -283,6 +321,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             Expanded(
                 flex: 2,
                 child: _tile(p,
+                    onTap: () => _push(const CalculatorScreen()),
                     icon: RitIcons.calc,
                     title: l.tileCalc,
                     sub: l.tileCalcSub,
@@ -294,6 +333,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 child: Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: _tile(p,
+                      onTap: () => _push(const TipsScreen()),
                       icon: RitIcons.book,
                       title: l.tileTips,
                       sub: l.tileTipsSub,
@@ -307,32 +347,38 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     );
   }
 
-  Widget _lastSession(AppLocalizations l, RitPalette p) {
-    return Row(
-      children: [
-        SizedBox(
-          width: 104,
-          height: 52,
-          child: Stack(
-            children: const [
-              PositionedDirectional(start: 0, child: FoodArt('whole_chicken', size: 50)),
-              PositionedDirectional(start: 28, child: FoodArt('kofta', size: 50)),
-              PositionedDirectional(start: 56, child: FoodArt('steak', size: 50)),
-            ],
+  Widget _lastSession(AppLocalizations l, RitPalette p, HistoryEntry e) {
+    final arts = e.arts.take(3).toList();
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _push(const HistoryScreen()),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 50.0 + 28 * (arts.length - 1).clamp(0, 2),
+            height: 52,
+            child: Stack(
+              children: [
+                for (var i = 0; i < arts.length; i++)
+                  PositionedDirectional(start: 28.0 * i, child: FoodArt(arts[i], size: 50)),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l.lastSession, style: RitText.display(p.text, size: 20, height: 1.1)),
-              Text(l.lastSessionBody,
-                  style: RitText.body(p.textDim, size: 13.5, height: 1.3)),
-            ],
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.lastSession, style: RitText.display(p.text, size: 20, height: 1.1)),
+                Text(e.names.join(' + '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: RitText.body(p.textDim, size: 13.5, height: 1.3)),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

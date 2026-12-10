@@ -1,7 +1,7 @@
 name: rees_el_shawy
 description: ريّس الشوي - حاسبة وإدارة توقيتات الشوي على الفحم (أوفلاين بالكامل).
 publish_to: none
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -19,6 +19,7 @@ dependencies:
   wakelock_plus: ^1.2.8
   vibration: ^2.0.0
   audioplayers: ^6.1.0
+  shared_preferences: ^2.3.2
   # المراحل الجاية:
   # flutter_local_notifications, drift, sqlite3_flutter_libs, share_plus, path_provider
 

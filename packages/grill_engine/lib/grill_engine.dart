@@ -7,6 +7,7 @@ export 'src/charcoal.dart';
 export 'src/coefficients.dart';
 export 'src/cooking_data.dart';
 export 'src/engine.dart';
+export 'src/grate.dart';
 export 'src/grid_planner.dart';
 export 'src/heat.dart';
 export 'src/live_session.dart';
