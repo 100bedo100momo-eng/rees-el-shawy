@@ -2,16 +2,16 @@
 ::group::✅ Passing tests
 ✅ test/charcoal_test.dart: معدل الاحتراق طبيعي ٦٠ د/كجم، بريكيت ٧٥، جوز هند ٥٠ (غطا مقفول وهوا متوسط=1)
 ✅ test/charcoal_test.dart: معدل الاحتراق الغطا المفتوح والهوا بيقللوا المدة
+✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) إجمالي كل صنف داخل النطاق المكتوب في المواصفات
 ✅ test/charcoal_test.dart: تتبّع الفحم مدة الاحتراق = كيلو × المعدل
 ✅ test/charcoal_test.dart: تتبّع الفحم تنبيه قبل النفاد بـ ١٠ دقايق
-✅ test/charcoal_test.dart: تتبّع الفحم إضافة ٣٠٠ جم: تمدّ المدة وتبدأ فترة انتظار ٩ د بحرارة أقل
-✅ test/charcoal_test.dart: تتبّع الفحم الهوا زاد: المتبقي يقل بنسبة المعدل
-✅ test/charcoal_test.dart: تتبّع الفحم الجزء المتبقي للشريط
-✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) إجمالي كل صنف داخل النطاق المكتوب في المواصفات
 ✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) الفرخة الكاملة: ظهر → صدر → أيمن → أيسر → تحمير
+✅ test/charcoal_test.dart: تتبّع الفحم إضافة ٣٠٠ جم: تمدّ المدة وتبدأ فترة انتظار ٩ د بحرارة أقل
 ✅ test/stage_planner_test.dart: جدول الأوقات المبدئي (cooking_data.json) درجات الحرارة المستهدفة
+✅ test/charcoal_test.dart: تتبّع الفحم الهوا زاد: المتبقي يقل بنسبة المعدل
 ✅ test/stage_planner_test.dart: معامل السُمك والوزن سُمك مرجعي = 1
 ✅ test/stage_planner_test.dart: معامل السُمك والوزن خطي للرفيع
+✅ test/charcoal_test.dart: تتبّع الفحم الجزء المتبقي للشريط
 ✅ test/stage_planner_test.dart: معامل السُمك والوزن تربيع للسميك (بعد الحد) ومتصل عند الحد
 ✅ test/stage_planner_test.dart: معامل السُمك والوزن الوزن: ^0.67
 ✅ test/stage_planner_test.dart: معامل الحالة مجمد مفكوك +10٪
@@ -21,29 +21,29 @@
 ✅ test/stage_planner_test.dart: عامل الزمن على المراحل حرارة ضعيفة = وقت أطول بنفس النسبة
 ✅ test/stage_planner_test.dart: عامل الزمن على المراحل سُمك الكفتة 3.5 سم يطوّل المراحل
 ✅ test/stage_planner_test.dart: قاعدة عامة للأصناف الجديدة ١٠ دقايق لكل ٢.٥ سم (مجموع الوشين)
-✅ test/heat_test.dart: مؤشر الحرارة الإعداد المرجعي = 1.0
-✅ test/heat_test.dart: مؤشر الحرارة مساحة الشبك: مستديرة ومستطيلة
 ✅ test/scheduler_test.dart: معيار القبول 1: فرخة + ستيك + كفتة يخلصوا مع بعض كل الأصناف بتتقدّم في نفس الوقت بالظبط
-✅ test/heat_test.dart: مؤشر الحرارة مقاس جاهز من coefficients.json
 ✅ test/scheduler_test.dart: معيار القبول 1: فرخة + ستيك + كفتة يخلصوا مع بعض المدد الكلية (شوي + راحة) على الحرارة المرجعية
-✅ test/heat_test.dart: مؤشر الحرارة معامل نوع الفحم
-✅ test/heat_test.dart: مؤشر الحرارة معامل حالة الفحم
 ✅ test/scheduler_test.dart: معيار القبول 1: فرخة + ستيك + كفتة يخلصوا مع بعض الفرخة تبدأ الأول، ثم الكفتة ثم الستيك
-✅ test/heat_test.dart: مؤشر الحرارة التناقص المتأخر بعد ٤٥ دقيقة
-✅ test/heat_test.dart: مؤشر الحرارة معامل البُعد: واطي/وسط/عالي + ضبط يدوي بالاستيفاء
 ✅ test/scheduler_test.dart: معيار القبول 1: فرخة + ستيك + كفتة يخلصوا مع بعض الأحداث: تقليب/نقل/سحب/راحة/تقديم مرتّبة زمنيًا
 ✅ test/scheduler_test.dart: معيار القبول 1: فرخة + ستيك + كفتة يخلصوا مع بعض مفيش تعارض على الشبك للكمية دي
-✅ test/heat_test.dart: مؤشر الحرارة معامل الغطا: مقفول 1.2 (لو الشوّاية ليها غطا)
 ✅ test/scheduler_test.dart: معيار القبول 1: فرخة + ستيك + كفتة يخلصوا مع بعض الفحم يكفي (١.٣٢ كجم بريكيت ≈ ٨٥ د) والبداية في المستقبل
+✅ test/scheduler_test.dart: حرارة أعلى = البداية بتتأخر (وقت أقل)
+✅ test/scheduler_test.dart: تعارض المناطق ٦ سيخ كفتة + ٢ ستيك فوق الجمر في نفس اللحظة
+✅ test/scheduler_test.dart: جدولة للأمام من بداية موحّدة
+✅ test/heat_test.dart: مؤشر الحرارة الإعداد المرجعي = 1.0
+✅ test/heat_test.dart: مؤشر الحرارة مساحة الشبك: مستديرة ومستطيلة
+✅ test/heat_test.dart: مؤشر الحرارة مقاس جاهز من coefficients.json
+✅ test/heat_test.dart: مؤشر الحرارة معامل نوع الفحم
+✅ test/heat_test.dart: مؤشر الحرارة معامل حالة الفحم
+✅ test/heat_test.dart: مؤشر الحرارة التناقص المتأخر بعد ٤٥ دقيقة
+✅ test/heat_test.dart: مؤشر الحرارة معامل البُعد: واطي/وسط/عالي + ضبط يدوي بالاستيفاء
+✅ test/heat_test.dart: مؤشر الحرارة معامل الغطا: مقفول 1.2 (لو الشوّاية ليها غطا)
 ✅ test/heat_test.dart: مؤشر الحرارة غطا مقفول من غير فتحات تهوية = تحذير
 ✅ test/heat_test.dart: مؤشر الحرارة معامل الهوا + تحذير عدم اليقين
-✅ test/scheduler_test.dart: حرارة أعلى = البداية بتتأخر (وقت أقل)
 ✅ test/heat_test.dart: مؤشر الحرارة حرارة الجو: كل ١٠° تحت ٢٠° = +٥٪ وقت
 ✅ test/heat_test.dart: مؤشر الحرارة كثافة الفحم: الضعف = حرارة أعلى (وقت أقل)
 ✅ test/heat_test.dart: مؤشر الحرارة عامل الزمن بيتثبّت في حدود المنطق
-✅ test/scheduler_test.dart: تعارض المناطق ٦ سيخ كفتة + ٢ ستيك فوق الجمر في نفس اللحظة
 ✅ test/heat_test.dart: مؤشر الحرارة توزيع متساوي = اقتراح كومة على جنب
-✅ test/scheduler_test.dart: جدولة للأمام من بداية موحّدة
 ✅ test/live_test.dart: شاشة الشوي الحي (منطق) المؤقت بينزل، ولما يوصل صفر بيستنى "قلبت"
 ✅ test/live_test.dart: شاشة الشوي الحي (منطق) قلبت: ينتقل للمرحلة التالية ويصفّر التأخير
 ✅ test/live_test.dart: شاشة الشوي الحي (منطق) الإجراء القادم: قلب / نقل / سحب
