@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/alerts/alert_service.dart';
+import '../../ui/design_system/colors.dart';
 import '../../ui/design_system/theme.dart';
 import '../../ui/design_system/typography.dart';
 import '../../ui/design_system/widgets/rit_button.dart';
