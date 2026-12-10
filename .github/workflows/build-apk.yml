@@ -64,3 +64,11 @@ jobs:
         with:
           name: rees-el-shawy-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+      - name: Publish APK as a GitHub release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk rees-el-shawy.apk
+          gh release create "apk-${{ github.run_number }}" rees-el-shawy.apk --prerelease --target "${GITHUB_SHA}" \
+            --title "ريّس الشوي — APK #${{ github.run_number }}" --notes "نسخة تجريبية (release مفتوحة التوقيع بمفتاح debug). ثبّتها يدويًا على أندرويد."
